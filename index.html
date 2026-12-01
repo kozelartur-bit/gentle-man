@@ -11,4 +11,13 @@
 <section class="steps"><h2>Как сделать заказ?</h2><div class="step-grid"><div><b>Заявка</b><p>Оставьте заявку на сайте или позвоните продавцу.</p></div><div><b>Звонок</b><p>Продавец свяжется с вами и уточнит детали.</p></div><div><b>Отправка</b><p>Условия доставки согласуются при заказе.</p></div><div><b>Получение</b><p>Получите заказ удобным способом.</p></div></div></section>
 <div class="final-offer"><h2>Подарочный набор Gentle Man</h2><img src="211330271-1.webp" alt="Подарочный набор Gentle Man" loading="lazy"><div class="prices"><div><small>Обычная цена</small><s data-price="old"></s></div><div><small>Цена сегодня</small><strong data-price="current"></strong></div></div></div>
 <section id="order" class="order"><h2>Оформить заказ</h2><p>Введите имя и номер телефона. Продавец свяжется с вами, чтобы уточнить детали.</p><form id="form" method="POST"><input type="hidden" name="_subject" value="Новая заявка: Подарочный набор Gentle Man"><input type="hidden" name="_template" value="table"><label>Ваше имя<input name="Имя" autocomplete="name" placeholder="Введите ваше имя" required></label><label>Номер телефона<input name="Телефон" type="tel" autocomplete="tel" placeholder="Введите телефон" required></label><button class="button" type="submit">Оформить заказ</button><p id="form-note" role="status">Загрузка формы...</p></form><a id="order-call" class="call" hidden>Позвонить продавцу</a><p id="delivery"></p></section>
-<footer id="seller"></footer></main><script src="app.js"></script></body></html>
+<footer id="seller"></footer></main>
+<aside id="new-year-offer" class="new-year-offer" hidden aria-label="Новогоднее предложение">
+  <button type="button" class="offer-close" aria-label="Закрыть предложение">×</button>
+  <p class="offer-label">Подарок к Новому году</p>
+  <p class="offer-discount" id="offer-discount"></p>
+  <p class="offer-time-label">До Нового года осталось</p>
+  <p class="offer-countdown" id="offer-countdown" aria-label="Время до Нового года"></p>
+  <a class="offer-link" href="#order">Заказать подарок</a>
+</aside>
+<script src="app.js"></script></body></html>
