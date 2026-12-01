@@ -1,1 +1,17 @@
-fetch('config.json?'+Date.now()).then(r=>r.json()).then(c=>{const $=id=>document.getElementById(id);if(c.price)$('price').textContent=c.price+' BYN';if(c.oldPrice)$('old').textContent=c.oldPrice+' BYN';const a=Number(c.price.replace(',','.')),b=Number(c.oldPrice.replace(',','.'));if(a>0&&b>a){$('discount').hidden=false;$('discount').textContent='Скидка '+Math.round((1-a/b)*100)+'%'}if(c.phone){for(const id of ['call','order-call']){$(id).href='tel:'+c.phone.replace(/[^+\d]/g,'');$(id).hidden=false}}$('delivery').textContent=c.delivery;$('seller').textContent=c.seller;if(c.reviews&&c.reviews.length){$('reviews').hidden=false;c.reviews.forEach(r=>{const q=document.createElement('blockquote');q.textContent=r;$('review-list').appendChild(q)})}if(!c.email){$('form').hidden=true;$('form-note').textContent='';}else $('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:'+encodeURIComponent(c.email)+'?subject='+encodeURIComponent('Заказ: Подарочный набор Gentle Man')+'&body='+encodeURIComponent('Имя: '+f.get('name')+'\nТелефон: '+f.get('phone'));$('form-note').textContent='Для отправки подтвердите письмо в вашей почтовой программе.'}});
+const form = document.getElementById('form');
+const note = document.getElementById('form-note');
+const submit = form.querySelector('button');
+submit.disabled = true;
+fetch('config.json?' + Date.now()).then(response => { if (!response.ok) throw new Error('config'); return response.json(); }).then(c => {
+ const el = id => document.getElementById(id);
+ if (c.price) el('price').textContent = c.price + ' BYN';
+ if (c.oldPrice) el('old').textContent = c.oldPrice + ' BYN';
+ const price = Number(String(c.price || '').replace(',', '.'));
+ const oldPrice = Number(String(c.oldPrice || '').replace(',', '.'));
+ if (price > 0 && oldPrice > price) { el('discount').hidden = false; el('discount').textContent = 'Скидка ' + Math.round((1-price/oldPrice)*100) + '%'; }
+ if (c.phone) { for (const id of ['call','order-call']) { el(id).href = 'tel:' + c.phone.replace(/[^+0-9]/g, ''); el(id).hidden = false; } }
+ el('delivery').textContent = c.delivery || ''; el('seller').textContent = c.seller || '';
+ if (Array.isArray(c.reviews) && c.reviews.length) { el('reviews').hidden = false; c.reviews.forEach(review => { const quote = document.createElement('blockquote'); quote.textContent = review; el('review-list').appendChild(quote); }); }
+ if (c.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) { form.action = 'https://formsubmit.co/' + encodeURIComponent(c.email.trim()); submit.disabled = false; note.textContent = 'Нажимая кнопку, вы отправляете имя и телефон продавцу через сервис FormSubmit.'; }
+ else { note.textContent = 'Приём заявок временно не настроен. Свяжитесь с продавцом по телефону, если он указан ниже.'; }
+}).catch(() => { note.textContent = 'Не удалось загрузить настройки. Попробуйте обновить страницу.'; });
